@@ -40,8 +40,9 @@ Take a look as your /etc/lirc/lircd.conf. There is a name field at the very begi
 irsend SEND_ONCE CT-90325 KEY_VOLUMEUP
 
 If your TV volume did not go up 
+- do irsend in a endless cycle and look at LED through your phone camera, you should see LED blinking
+- if it is not - make sure it is connected to 22nd GPIO and Ground
 - try to swap LED pins
-- make sure it is connected to 22nd GPIO and Ground
-- make a cycle to do irsend many time and look at LED through your phone camera, you should see LED blinking
 
+#Step 3. 
 
