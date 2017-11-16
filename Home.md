@@ -1,22 +1,31 @@
 # Alexa, control my TV. The right way.
 
-There are many instructions out there about how to do voice control using Alexa. Usually it goes the simplest possible way. Obviously ignoring security, stability, reliability and usability. So what if you really want to control your TV with Alexa? Not just once to show off, but to be able to throw your old school IR remote away for good.
+There are many instructions bouncing around internet of how to do voice control using Alexa. Usually they follow the simplest possible way to do the job, and not necessarily the simplest to use the solution later on. I'm not even talking about security, stability and reliability. So what if you really want to control your TV with Alexa? Not just once to show off, but to be able to throw away your old-school IR remote for good. Especially if you want to make sure connections between all parts of the system are secure, there is no DMZ hole in your router and you don't need to specify all possible utterances to just turn your damn TV off.
 
-If you interested - follow me here, fill how it is to be a real engineer! 
+If you got excited - follow me here, you are going to experience a feeling of being real engineer!
+
+There are couple major steps that need to be done to achieve our goal:
+ - build a hardware piece - pretty simple IR blaster on Raspberry Pi
+ - setup Alexa Smart Home Skill
+ - create AWS Lambda to get your Alexa requests
+ - setup IoT broker, to publish your request
+ - run MQTT service on Raspberry to receive your published requests and turn them into IR commands
+
+Sounds complicated? Not a bit!
 
 # Step #1 Hardware part
 
-Essentially, we need to build IR blaster. From hardware perspective it means connect IR LED to Raspberry PI GPIOs. If you use 10-15cm wires you can hook the LED to a front of your TV and hide Raspberry behind TV. It might look pretty neat, actually. As LED is very close to the TV we don't need amplifier for it. Also there is no any interest for us in IR receiver part. 
+Essentially, you need to build IR blaster. From hardware perspective it means connect IR LED to Raspberry PI GPIO. With moderate length wires you can hook the LED to a front of your TV and hide Raspberry behind TV. It might look pretty neat, actually. As LED is very close to the TV we don't need amplifier for it. You may have seen some schematics for transmitter also - forget about it, it's not needed here. 
 
-Hardware required for super cheap and tiny option:
+Hardware you need to get:
 - IR transmitter (IR LED). https://www.amazon.com/AIRSUNNY-three-Infrared-Emission-Receiver/dp/B00EFOQEUM
 - Resistor. Whatever you may find around. Anywhere between 10kOhm and 100kOhm is ok. 
-- Two wires to connect the thing to the Raspberry GPIOs
+- Two wires to connect the thing to the Raspberry GPIO
 
-Little bigger option, for people with fear of soldering:
+There is an alternative for people with with fear of soldering:
  - IR shield: https://www.amazon.com/Digital-Receiver-Transmitter-Arduino-Compatible/dp/B01E20VQD8/ref=pd_sim_60_3?_encoding=UTF8&psc=1&refRID=8DFEPHCX260TMWGTN93C
 
-Connect one LED pin to the Raspberry GPIO 22, another one through the resistor to ground. Nothing gonna blow up if you messed up with pins and GPIOs. We are about to test the setup in a sec. Just remember the resistor - if you connect LED directly it most certainly is going to die.
+Connect one LED pin to the Raspberry GPIO 22, another one through the resistor to ground. Nothing gonna blow up if you mess up with pins and GPIOs. You are about to test the setup in a sec. Just remember the resistor - if you connect LED directly it most certainly is going to die.
 
 Done with hardware, lets go to the exciting world of embedded software. 
 
@@ -30,19 +39,25 @@ sudo sh -c 'echo "lirc_rpi gpio_out_pin=22" >> /etc/modules'
 sudo sh -c 'echo "dtoverlay=lirc-rpi,gpio_out_pin=22" >> /boot/config.txt
 
 Get hardware.conf and copy it to /etc/lirc/hardware.conf
-Find your remote config file and place it as /etc/lirc/lircd.conf. I found mine here - https://sourceforge.net/p/lirc-remotes/code/ci/master/tree/remotes/
+Find your remote config file and save it as /etc/lirc/lircd.conf. YOu can look here - https://sourceforge.net/p/lirc-remotes/code/ci/master/tree/remotes/. Or google for "lirc <your remote part number>". 
 
 Reboot your Raspberry.
 
 Test it. 
-Take a look as your /etc/lirc/lircd.conf. There is a name field at the very beginning of it. For mine it is CT-90325. Once you know your remote name and looked for couple key codes, shoot something like:
+Take a look at your /etc/lirc/lircd.conf. There is a 'name' field at beginning of it. For mine it is CT-90325. Once you know your remote name and looked for couple key codes in the same file, shoot something like:
 
 irsend SEND_ONCE CT-90325 KEY_VOLUMEUP
 
-If your TV volume did not go up 
+If your TV volume did not go up:
 - do irsend in a endless cycle and look at LED through your phone camera, you should see LED blinking
-- if it is not - make sure it is connected to 22nd GPIO and Ground
+- if it is not blibking - make sure LED is connected to 22nd GPIO and Ground
 - try to swap LED pins
 
-#Step 3. 
+Here is more detailed article about IR transmitter and receiver.
+
+#Step 3. Smart Home Skill
+
+Fairly simple step. Just click through this tutorial - https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html to the point of 
+
+
 
