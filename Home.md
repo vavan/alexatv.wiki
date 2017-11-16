@@ -55,9 +55,14 @@ If your TV volume did not go up:
 
 Here is more detailed article about IR transmitter and receiver.
 
-#Step 3. Smart Home Skill
+#Step 3. Smart Home Skill & Lambda
 
-Fairly simple step. Just click through this tutorial - https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html to the point of 
+Lets talk about skills - voice-era applications. Like mobile application needs touch screen for user input, a skill need speech recognized by Alexa. And the same way it needs analogy of screen - it is Lambda.
+
+) If we use general mobile application as analogy for skills,Skill is "extension" of your Alexa capabilities.  
+Fairly simple step. Just click through this tutorial - https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html to the point of "Finish configuring and test the Lambda function" do this section and make sure your Lambda is working. Account linkind, discovery
+
+
 
 
 
