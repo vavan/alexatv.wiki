@@ -2,12 +2,16 @@
 
 ## Intro, or why should I read this?
 
-You bought Echo device and heard all Alexa jokes and songs. Now you are thinking about what real use could you have out of it. Some automation would be nice. There is one device that you most certainly have and it could be easily controlled by Alexa. I'm talking about your TV. It would be nice to say "Alexa, tune 
+You bought Echo device to hear all Alexa jokes and songs. Now you are thinking about what real use could you have out of it. Control some device in a easier way than it were before. There is one good candidate for that - your TV. You most certainly have such kind of device, and Alexa knows how to handle it. If you decided to go this way you have two options - "buy" or "build". For "buy" option you can go with Logitech Harmony Hub or similar device. But I strongly believe you are here for option two - to build it. Fear not my fellow reader - I'll walk you through rough sea of embedded engineering and mouse clicking, and we are going to do it the right way.
 
+## Why the right way is better?
 
+There are many instructions bouncing around internet of how to do voice control using Alexa. Usually they follow the simplest possible way to do the job. And, again, usually they pay zero attention to security, stability and reliability. The worse thing is how your voice commands should be said - you have to ask Alexa to ask someone else to do the job - "Alexa, ask Raspberry to volume up TV". If all of that would not be enough you have to explicitly specify all the possible form of the sentence you may say. We are going to avoid all of that and use Smart Home Skills - the skills Alexa developers created specially for our case. 
 
+## So what we are going to do?
 
-There are many instructions bouncing around internet of how to do voice control using Alexa. Usually they follow the simplest possible way to do the job, and not necessarily the simplest to use the solution later on. I'm not even talking about security, stability and reliability. So what if you really want to control your TV with Alexa? Not just once to show off, but to be able to throw away your old-school IR remote for good. Especially if you want to make sure connections between all parts of the system are secure, there is no DMZ hole in your router and you don't need to specify all possible utterances to just turn your damn TV off.
+The result you may achieve if you follow me till the end is control your TV with simple and natural utterances (voice commands). And the setup provides 
+So what if you really want to control your TV with Alexa? Not just once to show off, but to be able to throw away your old-school IR remote for good. Especially if you want to make sure connections between all parts of the system are secure, there is no DMZ hole in your router and you don't need to specify all possible utterances to just turn your damn TV off.
 
 If you got excited - follow me here, you are going to experience a feeling of being real engineer!
 
