@@ -1,5 +1,12 @@
 # Alexa, control my TV. The right way.
 
+## Intro, or why should I read this?
+
+You bought Echo device and heard all Alexa jokes and songs. Now you are thinking about what real use could you have out of it. Some automation would be nice. There is one device that you most certainly have and it could be easily controlled by Alexa. I'm talking about your TV. It would be nice to say "Alexa, tune 
+
+
+
+
 There are many instructions bouncing around internet of how to do voice control using Alexa. Usually they follow the simplest possible way to do the job, and not necessarily the simplest to use the solution later on. I'm not even talking about security, stability and reliability. So what if you really want to control your TV with Alexa? Not just once to show off, but to be able to throw away your old-school IR remote for good. Especially if you want to make sure connections between all parts of the system are secure, there is no DMZ hole in your router and you don't need to specify all possible utterances to just turn your damn TV off.
 
 If you got excited - follow me here, you are going to experience a feeling of being real engineer!
