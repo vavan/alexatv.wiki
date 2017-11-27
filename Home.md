@@ -2,18 +2,13 @@
 
 ## Intro, or why should I read this?
 
-You bought Echo device to hear all Alexa jokes and songs. Now you are thinking about what real use could you have out of it. Control some device in a easier way than it were before. There is one good candidate for that - your TV. You most certainly have such kind of device, and Alexa knows how to handle it. If you decided to go this way you have two options - "buy" or "build". For "buy" option you can go with Logitech Harmony Hub or similar device. But I strongly believe you are here for option two - to build it. Fear not my fellow reader - I'll walk you through rough sea of embedded engineering and mouse clicking, and we are going to do it the right way.
+You bought Echo device to hear all Alexa jokes and songs. I can't agree more that it is cute and adorable, but what if you want to do real use out of it. Like control some device with your voice. There is one good candidate for that - your TV. You most certainly have such kind of device, and Alexa knows how to handle it. There are two option to do that - "buy" or "build". For "buy" option you can go with Logitech Harmony Hub or similar device. But I strongly believe you are here for option two - to build it. Fear not my fellow reader - I'll walk you through rough sea of embedded engineering and mouse clicking, and we are going to do it the right way.
 
 ## Why the right way is better?
 
-There are many instructions bouncing around internet of how to do voice control using Alexa. Usually they follow the simplest possible way to do the job. And, again, usually they pay zero attention to security, stability and reliability. The worse thing is how your voice commands should be said - you have to ask Alexa to ask someone else to do the job - "Alexa, ask Raspberry to volume up TV". If all of that would not be enough you have to explicitly specify all the possible form of the sentence you may say. We are going to avoid all of that and use Smart Home Skills - the skills Alexa developers created specially for our case. 
+There are many instructions bouncing around internet of how to do voice control using Alexa. Usually they follow the simplest possible way to do the job. And, again, usually they pay zero attention to security, stability and reliability. The worse thing is how your voice commands should be said - you have to ask Alexa to ask someone else to do the job - "Alexa, ask Raspberry to volume up TV". If all of that would not be enough you have to explicitly specify all the possible form of the sentence you may say. We are going to avoid all of that and use Smart Home Skills - the skills Alexa developers were so nice to create specially for us. 
 
-## So what we are going to do?
-
-The result you may achieve if you follow me till the end is control your TV with simple and natural utterances (voice commands). And the setup provides 
-So what if you really want to control your TV with Alexa? Not just once to show off, but to be able to throw away your old-school IR remote for good. Especially if you want to make sure connections between all parts of the system are secure, there is no DMZ hole in your router and you don't need to specify all possible utterances to just turn your damn TV off.
-
-If you got excited - follow me here, you are going to experience a feeling of being real engineer!
+The result you may achieve if you follow me to the end is control your TV with simple and natural utterances (voice commands). Also the setup is going to be secure and reliable enough to throw your old TV remote oway for good.
 
 There are couple major steps that need to be done to achieve our goal:
  - build a hardware piece - pretty simple IR blaster on Raspberry Pi
@@ -26,7 +21,7 @@ Sounds complicated? Not a bit!
 
 # Step #1 Hardware part
 
-Essentially, you need to build IR blaster. From hardware perspective it means connect IR LED to Raspberry PI GPIO. With moderate length wires you can hook the LED to a front of your TV and hide Raspberry behind TV. It might look pretty neat, actually. As LED is very close to the TV we don't need amplifier for it. You may have seen some schematics for transmitter also - forget about it, it's not needed here. 
+Essentially, you need to build IR blaster. From hardware perspective it means connect IR LED to Raspberry PI. I'd recommend to With moderate length wires you can hook the LED to a front of your TV and hide Raspberry behind TV. It might look pretty neat, actually. As LED is very close to the TV we don't need amplifier for it. You may have seen some schematics for transmitter also - forget about it, it's not needed here. 
 
 Hardware you need to get:
 - IR transmitter (IR LED). https://www.amazon.com/AIRSUNNY-three-Infrared-Emission-Receiver/dp/B00EFOQEUM
