@@ -22,12 +22,53 @@ Sounds complicated? Not a bit!
 
 #Step 1. Smart Home Skill & Lambda
 
-Couple words about what is a skill and what for you need Lambda. The skill is voice-era application. And as a mobile app uses touch for input and display for output, skill uses voice command for input and Lambda for output. Lambda defines what you skill would be able to do.
-  
-Fairly simple step. Just click through this tutorial - https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html to the point of "Finish configuring and test the Lambda function" do this section and make sure your Lambda is working. Account linkind, discovery
+Couple words about what is a skill and what for you need Lambda. You can think about a skill as voice-era application. And as a mobile app uses touch for input and display for output, a skill uses voice command for input and Lambda for output. Lambda defines how exactly your skill reaction would look like. 
 
+Enough talking, lets do clicking. For the first step just go through the tutorial
+ https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html.
 
+ - https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html#register-as-an-amazon-developer-and-create-the-skill
+ - https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html#add-a-lambda-function
+ - https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html#create-an-iam-role-for-lambda
+ - https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html#create-a-lambda-function
+And this is where you need to slow down. In the last two steps choose Python 2.7 instead of Node.js and take Lambda code from here.
+https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html#provide-account-linking-information
+ do this section and make sure your Lambda is working. Account linkind, discovery
+The secure connection between your Echo device, your skill and your Lambda is achieved by linking accounts. 
+ 
+Than go forward to https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html#test-your-skill
 
+Test it
+The Lambda is just a function that is called by Alexa service for each request. All the communication starts with Discovery request. Response on Discovery defines what interfaces your device supports. The Lambda you've just created supports three Alexa interfaces - Power, Input and Step Speaker. Power interface is to turn a TV on and off, Input - to switch from HDMI1 to HDMI2 and StepSpeaker - to change volume. Why did I choose Step Speaker over Speaker? Because Speaker is to set an absolute value ("set the volume to 10"), Step Speaker for relative ("volume TV up by 10"). My TV, as well as most of them, has only volume up and volume down buttons on remote. So StepSpeaker it is.
+
+Lambda also defines the name of your device - the name you need to use to identify which of your devices you are talking to. The name you gave to your device is TV (friendlyName field in handle_discovery). After completed discovery you may try the voice command and check the logs for results. Try some of the following:
+ - "Alexa, turn TV off"
+ - "Alexa, turn on TV"
+ - "Alexa, volume TV up"
+ - "Alexa, volume up TV by 20"
+ - "Alexa, change TV input to XBOX"
+ - "Alexa, change TV to Cable"
+ - "Alexa, mute TV"
+
+One last thing, in case you are the chosen one - only chosen ones may dare to change the code. So if you do you may notice that in Speaker Interface discovery response properties are written as "joined" JSON nodes ("properties.supported"). Don't try to fix this - you Speaker skills wouldn't work if you do. This is a bug on Amazon side. https://stackoverflow.com/questions/45182599/smart-home-device-implementing-alexa-speaker-interface-not-responding-to-volume
+
+You should see errors in the log like "can't publish to IoT". Don't be afraid, we are going to fix this in the next step.
+
+# Step #2 IoT Broker
+
+This step is even simpler. Follow the clicks - http://docs.aws.amazon.com/iot/latest/developerguide/iot-sdk-setup.html
+As a result you need to download authority certificate (can be taken here), your certificate and private key <where to get them>. 
+
+Now you need to allow your Lambda to talk to publish requests on your topic. https://forums.aws.amazon.com/thread.jspa?threadID=224538
+
+Test it
+Open you IoT page again. The topic your Lambda is publishing is sdk/python/tv <TODO: to global const, change it>. Type the topic name into <TBD>. Now try to say some of the command to Alexa. You should see the requests published on the page almost instantly.
+
+Congratulations, the cloud part is done. Follow me to the dungeons of embedded world!
+
+# Step #3 Your Raspberry
+
+It is super easy to set up a Raspberry board. You can Google it in 10 sec. Once you get to a console 
 
 # Step #1 Hardware part
 
