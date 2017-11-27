@@ -8,7 +8,7 @@ You bought Echo device to hear all Alexa jokes and songs. I can't agree more tha
 
 There are many instructions bouncing around internet of how to do voice control using Alexa. Usually they follow the simplest possible way to do the job. And, again, usually they pay zero attention to security, stability and reliability. The worse thing is how your voice commands should be said - you have to ask Alexa to ask someone else to do the job - "Alexa, ask Raspberry to volume up TV". If all of that would not be enough you have to explicitly specify all the possible form of the sentence you may say. We are going to avoid all of that and use Smart Home Skills - the skills Alexa developers were so nice to create specially for us. 
 
-The result you may achieve if you follow me to the end is control your TV with simple and natural utterances (voice commands). Also the setup is going to be secure and reliable enough to throw your old TV remote oway for good.
+The result you may achieve if you follow me to the end is control your TV with simple and natural utterances (voice commands). Also the setup is going to be secure and reliable enough to throw your old TV remote away for good.
 
 There are couple major steps that need to be done to achieve our goal:
  - build a hardware piece - pretty simple IR blaster on Raspberry Pi
@@ -21,17 +21,17 @@ Sounds complicated? Not a bit!
 
 # Step #1 Hardware part
 
-Essentially, you need to build IR blaster. From hardware perspective it means connect IR LED to Raspberry PI. I'd recommend to With moderate length wires you can hook the LED to a front of your TV and hide Raspberry behind TV. It might look pretty neat, actually. As LED is very close to the TV we don't need amplifier for it. You may have seen some schematics for transmitter also - forget about it, it's not needed here. 
+Essentially, you need to build IR blaster. From hardware perspective it means connect IR LED to Raspberry PI. With 10-20cm wires you can hook the LED to the front of your TV and hide Raspberry behind it. It might look pretty neat, actually. As LED is very close to the TV we don't need amplifier for it. You may have seen some schematics for transmitter also - forget about it, it's not needed here. 
 
 Hardware you need to get:
 - IR transmitter (IR LED). https://www.amazon.com/AIRSUNNY-three-Infrared-Emission-Receiver/dp/B00EFOQEUM
 - Resistor. Whatever you may find around. Anywhere between 10kOhm and 100kOhm is ok. 
 - Two wires to connect the thing to the Raspberry GPIO
 
-There is an alternative for people with with fear of soldering:
+There is an alternative for people with fear of soldering:
  - IR shield: https://www.amazon.com/Digital-Receiver-Transmitter-Arduino-Compatible/dp/B01E20VQD8/ref=pd_sim_60_3?_encoding=UTF8&psc=1&refRID=8DFEPHCX260TMWGTN93C
 
-Connect one LED pin to the Raspberry GPIO 22, another one through the resistor to ground. Nothing gonna blow up if you mess up with pins and GPIOs. You are about to test the setup in a sec. Just remember the resistor - if you connect LED directly it most certainly is going to die.
+Connect one LED pin to the Raspberry GPIO 22, another one through the resistor to ground. Nothing gonna blow up if you mess up with pins and GPIOs. You are about to test the setup in a sec. Just remember the resistor - if you connect LED directly it is most certainly going to die.
 
 Done with hardware, lets go to the exciting world of embedded software. 
 
@@ -45,7 +45,7 @@ sudo sh -c 'echo "lirc_rpi gpio_out_pin=22" >> /etc/modules'
 sudo sh -c 'echo "dtoverlay=lirc-rpi,gpio_out_pin=22" >> /boot/config.txt
 
 Get hardware.conf and copy it to /etc/lirc/hardware.conf
-Find your remote config file and save it as /etc/lirc/lircd.conf. YOu can look here - https://sourceforge.net/p/lirc-remotes/code/ci/master/tree/remotes/. Or google for "lirc <your remote part number>". 
+Find your remote config file and save it as /etc/lirc/lircd.conf. You can look here - https://sourceforge.net/p/lirc-remotes/code/ci/master/tree/remotes/. Or google for "lirc <your remote part number>". 
 
 Reboot your Raspberry.
 
@@ -63,9 +63,8 @@ Here is more detailed article about IR transmitter and receiver.
 
 #Step 3. Smart Home Skill & Lambda
 
-Lets talk about skills - voice-era applications. Like mobile application needs touch screen for user input, a skill need speech recognized by Alexa. And the same way it needs analogy of screen - it is Lambda.
-
-) If we use general mobile application as analogy for skills,Skill is "extension" of your Alexa capabilities.  
+The skill is voice-era application. And as a mobile app uses touch for input and display for output, skill uses voice command for input and Lambda for output.
+  
 Fairly simple step. Just click through this tutorial - https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html to the point of "Finish configuring and test the Lambda function" do this section and make sure your Lambda is working. Account linkind, discovery
 
 
