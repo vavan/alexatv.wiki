@@ -6,18 +6,28 @@ You bought Echo device to hear all Alexa jokes and songs. I can't agree more tha
 
 ## Why the right way is better?
 
-There are many instructions bouncing around internet of how to do voice control using Alexa. Usually they follow the simplest possible way to do the job. And, again, usually they pay zero attention to security, stability and reliability. The worse thing is how your voice commands should be said - you have to ask Alexa to ask someone else to do the job - "Alexa, ask Raspberry to volume up TV". If all of that would not be enough you have to explicitly specify all the possible form of the sentence you may say. We are going to avoid all of that and use Smart Home Skills - the skills Alexa developers were so nice to create specially for us. 
+There are many instructions bouncing around internet of how to do voice control using Alexa. Usually they follow the simplest possible way to do the job. And, again, usually they pay zero attention to security, stability and reliability. The worse thing is how voice commands should be said - you have to ask Alexa to ask someone else to do the job - "Alexa, ask Raspberry to volume up TV". If all of that would not be enough you have to explicitly specify all the possible form of the sentence you may say. We are going to avoid all of that and use Smart Home Skills - the skills Alexa developers were so nice to create specially for us. 
 
 The result you may achieve if you follow me to the end is control your TV with simple and natural utterances (voice commands). Also the setup is going to be secure and reliable enough to throw your old TV remote away for good.
 
-There are couple major steps that need to be done to achieve our goal:
- - build a hardware piece - pretty simple IR blaster on Raspberry Pi
+There are couple steps that need to be done to achieve our goal:
  - setup Alexa Smart Home Skill
  - create AWS Lambda to get your Alexa requests
  - setup IoT broker, to publish your request
+ - build a hardware piece - pretty simple IR blaster on Raspberry Pi
  - run MQTT service on Raspberry to receive your published requests and turn them into IR commands
 
 Sounds complicated? Not a bit!
+
+
+#Step 1. Smart Home Skill & Lambda
+
+Couple words about what is a skill and what for you need Lambda. The skill is voice-era application. And as a mobile app uses touch for input and display for output, skill uses voice command for input and Lambda for output. Lambda defines what you skill would be able to do.
+  
+Fairly simple step. Just click through this tutorial - https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html to the point of "Finish configuring and test the Lambda function" do this section and make sure your Lambda is working. Account linkind, discovery
+
+
+
 
 # Step #1 Hardware part
 
@@ -60,12 +70,6 @@ If your TV volume did not go up:
 - try to swap LED pins
 
 Here is more detailed article about IR transmitter and receiver.
-
-#Step 3. Smart Home Skill & Lambda
-
-The skill is voice-era application. And as a mobile app uses touch for input and display for output, skill uses voice command for input and Lambda for output.
-  
-Fairly simple step. Just click through this tutorial - https://developer.amazon.com/docs/smarthome/steps-to-build-a-smart-home-skill.html to the point of "Finish configuring and test the Lambda function" do this section and make sure your Lambda is working. Account linkind, discovery
 
 
 
